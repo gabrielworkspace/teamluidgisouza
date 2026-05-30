@@ -38,7 +38,7 @@ export function PainSection() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: idx * 0.15 }}
               whileHover={{ y: -5 }}
-              className="problema-card relative group overflow-hidden border border-transparent hover:border-[#ff3838]/30 hover:shadow-[0_10px_30px_rgba(255,56,56,0.1)] transition-all duration-500"
+              className="problema-card relative group overflow-hidden border border-transparent hover:border-[#ff3838]/30 hover:shadow-[0_10px_30px_rgba(255,56,56,0.1)] transition-colors transition-shadow duration-500"
             >
               {/* Subtle hover gradient background */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#ff3838]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />

@@ -48,7 +48,7 @@ export function MethodSection() {
                 </div>
                 
                 {chatStep === 2 && (
-                  <div className="chat-bubble chat-typing !flex" style={{ display: "flex" }}>
+                  <div className="self-end bg-[#ccff00]/10 border border-[#ccff00]/30 rounded-2xl rounded-br-sm px-5 py-4 flex items-center h-[46px]">
                     <div className="typing-dots">
                       <span></span><span></span><span></span>
                     </div>
