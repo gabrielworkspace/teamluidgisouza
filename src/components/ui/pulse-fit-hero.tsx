@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ChevronDown, ArrowRight, User } from "lucide-react";
 
 interface NavigationItem {
   label: string;
@@ -25,6 +25,7 @@ interface PulseFitHeroProps {
     label: string;
     onClick: () => void;
   };
+  superHeadline?: string;
   title: string;
   subtitle: string;
   primaryAction?: {
@@ -35,10 +36,9 @@ interface PulseFitHeroProps {
     label: string;
     onClick: () => void;
   };
-  disclaimer?: string;
+  badges?: React.ReactNode[];
   socialProof?: {
     avatars: string[];
-    text: string;
   };
   programs?: ProgramCard[];
   className?: string;
@@ -47,19 +47,14 @@ interface PulseFitHeroProps {
 
 export function PulseFitHero({
   logo = "PulseFit",
-  navigation = [
-    { label: "Features" },
-    { label: "Programs", hasDropdown: true },
-    { label: "Testimonials" },
-    { label: "Pricing" },
-    { label: "Contact" },
-  ],
+  navigation = [],
   ctaButton,
+  superHeadline,
   title,
   subtitle,
   primaryAction,
   secondaryAction,
-  disclaimer,
+  badges,
   socialProof,
   programs = [],
   className,
@@ -68,74 +63,47 @@ export function PulseFitHero({
   return (
     <section
       className={cn(
-        "relative w-full min-h-screen flex flex-col overflow-hidden",
+        "relative w-full flex flex-col overflow-hidden overflow-x-hidden bg-black text-white",
         className
       )}
-      style={{
-        background: "linear-gradient(180deg, #E8F0FF 0%, #F5F9FF 50%, #FFFFFF 100%)",
-      }}
       role="banner"
       aria-label="Hero section"
     >
-      {/* Header */}
-      <motion.header
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="relative z-20 flex flex-row justify-between items-center px-8 lg:px-16 py-8"
-      >
-        {/* Logo */}
-        <div className="font-inter font-bold text-2xl text-[#1a1a1a]">
-          {logo}
-        </div>
-
-        {/* Navigation */}
-        <nav className="hidden lg:flex flex-row items-center gap-8" aria-label="Main navigation">
-          {navigation.map((item, index) => (
-            <button
-              key={index}
-              onClick={item.onClick}
-              className="flex flex-row items-center gap-1 hover:opacity-70 transition-opacity font-inter text-base font-normal text-[#4a5568]"
-            >
-              {item.label}
-              {item.hasDropdown && (
-                <ChevronDown className="w-4 h-4" />
-              )}
-            </button>
-          ))}
-        </nav>
-
-        {/* CTA Button */}
-        {ctaButton && (
-          <button
-            onClick={ctaButton.onClick}
-            className="px-6 py-3 rounded-full transition-all hover:scale-105 bg-white border border-slate-200 font-inter text-base font-medium text-[#1a1a1a] shadow-sm"
-          >
-            {ctaButton.label}
-          </button>
-        )}
-      </motion.header>
+      {/* Background gradients */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#111] via-black to-black -z-10" />
 
       {/* Main Content */}
       {children ? (
-        <div className="relative z-10 flex-1 flex items-center justify-center w-full">
+        <div className="relative z-10 w-full min-h-[92vh] flex flex-col justify-center">
           {children}
         </div>
       ) : (
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4">
+        <div className="relative z-10 flex flex-col items-center justify-center w-full min-h-[92vh] px-4 pt-20 pb-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex flex-col items-center text-center max-w-4xl gap-8"
           >
+            {/* Super Headline */}
+            {superHeadline && (
+              <motion.span
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="font-inter font-bold text-[#ccff00] text-sm sm:text-base tracking-widest uppercase mb-[-16px]"
+              >
+                {superHeadline}
+              </motion.span>
+            )}
+
             {/* Title */}
-            <h1 className="font-inter font-bold text-[clamp(36px,6vw,72px)] leading-[1.1] text-[#1a1a1a] tracking-tight">
+            <h1 className="font-inter font-bold text-[clamp(36px,6vw,72px)] leading-[1.1] text-white tracking-tight uppercase">
               {title}
             </h1>
 
             {/* Subtitle */}
-            <p className="font-inter font-normal text-[clamp(16px,2vw,20px)] leading-[1.6] text-[#4a5568] max-w-[600px]">
+            <p className="font-inter font-normal text-[clamp(16px,2vw,20px)] leading-[1.6] text-gray-400 max-w-[700px]">
               {subtitle}
             </p>
 
@@ -145,22 +113,22 @@ export function PulseFitHero({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex flex-col sm:flex-row items-center gap-4"
+                className="flex flex-col sm:flex-row items-center gap-4 mt-6 w-full sm:w-auto"
               >
                 {primaryAction && (
                   <button
-                    onClick={primaryAction.onClick}
-                    className="flex flex-row items-center gap-2 px-8 py-4 rounded-full transition-all hover:scale-105 bg-[#1a1a1a] font-inter text-lg font-medium text-white shadow-lg"
+                    onClick={primaryAction?.onClick}
+                    className="btn btn-primary !rounded-full text-[1.1rem] !px-10 !py-4 touch-manipulation"
                   >
                     {primaryAction.label}
-                    <ArrowRight className="w-5 h-5" />
+                    <ArrowRight className="w-5 h-5 ml-2" strokeWidth={3} />
                   </button>
                 )}
 
                 {secondaryAction && (
                   <button
-                    onClick={secondaryAction.onClick}
-                    className="px-8 py-4 rounded-full transition-all hover:scale-105 bg-transparent border border-slate-300 font-inter text-lg font-medium text-[#1a1a1a]"
+                    onClick={secondaryAction?.onClick}
+                    className="btn btn-secondary !rounded-full text-[1.1rem] !px-10 !py-4 hover:border-[#ccff00] hover:text-[#ccff00] touch-manipulation"
                   >
                     {secondaryAction.label}
                   </button>
@@ -168,16 +136,20 @@ export function PulseFitHero({
               </motion.div>
             )}
 
-            {/* Disclaimer */}
-            {disclaimer && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+            {/* Badges of Authority */}
+            {badges && badges.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
-                className="font-inter text-sm font-normal text-slate-500 italic"
+                className="flex flex-wrap items-center justify-center gap-4 mt-4"
               >
-                {disclaimer}
-              </motion.p>
+                {badges.map((badge, idx) => (
+                  <div key={idx} className="bg-[#121214] border border-white/10 rounded-full px-8 py-3.5 font-inter font-medium text-[14px] text-white">
+                    {badge}
+                  </div>
+                ))}
+              </motion.div>
             )}
 
             {/* Social Proof */}
@@ -186,21 +158,27 @@ export function PulseFitHero({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.7 }}
-                className="flex flex-row items-center gap-3"
+                className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 w-full"
               >
-                <div className="flex flex-row -space-x-2">
-                  {socialProof.avatars.map((avatar, index) => (
-                    <img
+                <div className="flex flex-row -space-x-3">
+                  {socialProof.avatars.map((_, index) => (
+                    <div
                       key={index}
-                      src={avatar}
-                      alt={`User ${index + 1}`}
-                      className="rounded-full border-2 border-white w-10 h-10 object-cover"
-                    />
+                      className="flex items-center justify-center rounded-full border-[2px] border-[#050505] w-12 h-12 bg-[#1a1a24]"
+                    >
+                      <User className="w-6 h-6 text-gray-400" />
+                    </div>
                   ))}
                 </div>
-                <span className="font-inter text-sm font-medium text-[#4a5568]">
-                  {socialProof.text}
-                </span>
+                <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left gap-1">
+                  <div className="flex items-center gap-1 text-[#D4FF00] text-[15px] leading-none">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    <span className="font-inter font-bold text-white ml-2 text-[14px]">Mais de 35 alunos</span>
+                  </div>
+                  <span className="font-inter font-normal text-[#9CA3AF] text-[14px] max-w-[320px] leading-snug">
+                    Destravando shapes com a prática dos palcos e a ciência do movimento.
+                  </span>
+                </div>
               </motion.div>
             )}
           </motion.div>
@@ -216,14 +194,14 @@ export function PulseFitHero({
           className="relative z-10 w-full overflow-hidden py-[60px]"
         >
           {/* Gradient Overlays */}
-          <div className="absolute left-0 top-0 bottom-0 z-10 pointer-events-none w-[150px] bg-gradient-to-r from-white to-transparent" />
-          <div className="absolute right-0 top-0 bottom-0 z-10 pointer-events-none w-[150px] bg-gradient-to-l from-white to-transparent" />
+          <div className="absolute left-0 top-0 bottom-0 z-10 pointer-events-none w-[150px] bg-gradient-to-r from-black to-transparent" />
+          <div className="absolute right-0 top-0 bottom-0 z-10 pointer-events-none w-[150px] bg-gradient-to-l from-black to-transparent" />
 
           {/* Scrolling Container */}
           <motion.div
-            className="flex items-center gap-6 pl-6"
+            className="flex items-center gap-6 pl-6 w-max"
             animate={{
-              x: [0, -((programs.length * 380) / 2)],
+              x: [0, -(programs.length * 380)],
             }}
             transition={{
               x: {
@@ -235,13 +213,13 @@ export function PulseFitHero({
             }}
           >
             {/* Duplicate programs for seamless loop */}
-            {[...programs, ...programs].map((program, index) => (
+            {[...programs, ...programs, ...programs, ...programs].map((program, index) => (
               <motion.div
                 key={index}
                 whileHover={{ scale: 1.05, y: -10 }}
                 transition={{ duration: 0.3 }}
-                onClick={program.onClick}
-                className="flex-shrink-0 cursor-pointer relative overflow-hidden w-[356px] h-[480px] rounded-3xl shadow-xl"
+                onClick={program?.onClick}
+                className="flex-shrink-0 cursor-pointer relative overflow-hidden w-[280px] h-[380px] sm:w-[356px] sm:h-[480px] rounded-3xl shadow-xl touch-manipulation"
               >
                 {/* Image */}
                 <img
@@ -249,19 +227,6 @@ export function PulseFitHero({
                   alt={program.title}
                   className="w-full h-full object-cover"
                 />
-
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70" />
-
-                {/* Text Content */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 flex flex-col gap-2">
-                  <span className="font-inter text-xs font-medium text-white/80 uppercase tracking-widest">
-                    {program.category}
-                  </span>
-                  <h3 className="font-inter text-2xl font-semibold text-white leading-[1.3]">
-                    {program.title}
-                  </h3>
-                </div>
               </motion.div>
             ))}
           </motion.div>
